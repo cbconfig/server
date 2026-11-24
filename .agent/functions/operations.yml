@@ -1,0 +1,23 @@
+# yaml-language-server: $schema=../.schemas/operations.json
+---
+tag: "v26.11.24.1735"
+engine_version: "v0.3.1"
+service: "server"
+
+operations:
+  - name: "vps_bootstrap"
+    source_dir: "arc/server/setup.sh"
+    responsibilities:
+      - "Load operator username, SSH public keys, and timezone from config/index.yml"
+      - "Create locked-password sudo user, harden SSH with OOMScoreAdjust=-1000, install Docker CE, configure UFW + DOCKER-USER, and tune swap/vm.max_map_count"
+
+  - name: "host_cleanup"
+    source_dir: "arc/server/clean/"
+    responsibilities:
+      - "Debloat unused OS packages (debloat.sh), reclaim disk space (disk-cleanup.sh), clear caches (ram-cleanup.sh), prune UFW rules (ufw-cleanup.sh), and schedule routine maintenance (routine.sh)"
+
+  - name: "user_purge"
+    source_dir: "arc/server/purge/purge.sh"
+    responsibilities:
+      - "Verify root SSH key safety, terminate processes, and remove target UID >= 1000 user accounts and sudoers entries"
+

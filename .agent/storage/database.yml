@@ -1,0 +1,8 @@
+# yaml-language-server: $schema=../.schemas/database.json
+---
+tag: "v26.11.24.1735"
+engine_version: "v0.3.1"
+service: "server"
+tables: []
+description: "Stateless shell provisioning scripts; configuration is read from arc/server/config/index.yml."
+

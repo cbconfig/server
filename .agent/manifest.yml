@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=./.schemas/manifest.json
+---
+tag: "v26.11.24.1735"
+engine_version: "v0.3.1"
+category: "infrastructure"
+service: "server"
+tier: "host-provisioning"
+protocol: "shell"
+description: "VPS bootstrap, SSH/UFW hardening, Docker CE setup, system debloat/cleanup routines, and user purge scripts for Debian/Ubuntu hosts."
+
+last_documented_date: "2026-11-24"
+entrypoints:
+  main: "arc/server/setup.sh"
+  config: "arc/server/config/index.yml"
+
+pillars:
+  gateway:
+    routes_spec: "gateway/routes.yml"
+    description: "CLI shell entrypoints for VPS provisioning (setup.sh), cleanup (clean/*.sh), and user purge (purge/purge.sh)."
+  functions:
+    operations_spec: "functions/operations.yml"
+    description: "SSH key hardening, UFW + DOCKER-USER firewalling, Docker daemon log limits, kernel/swap tuning, and automated host cleanup."
+  storage:
+    database_spec: "storage/database.yml"
+    tables: []
+    description: "Stateless shell provisioning scripts configured via arc/server/config/index.yml."
+
